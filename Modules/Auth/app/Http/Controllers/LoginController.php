@@ -3,15 +3,29 @@
 namespace Modules\Auth\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+use Modules\Auth\Http\Requests\LoginRequest;
+use Modules\Auth\Transformers\UserResource;
 
 class LoginController extends Controller
 {
-    public function __invoke(Request $request)
+    public function __invoke(LoginRequest $request): JsonResponse
     {
-        // Handle the login logic here
-        // For example, validate the request and authenticate the user
+        $credentials = $request->validated();
+        /** @var \Tymon\JWTAuth\JWTGuard $guard */
+        $guard = auth('api');
 
-        return response()->json(['message' => trans('auth.failed')]);
+        if (! $token = $guard->attempt($credentials)) {
+            return $this->responseUnauthorized();
+        }
+
+        return $this->responseOk([
+            'user' => new UserResource($guard->user()),
+            'token' => [
+                'access_token' => $token,
+                'token_type' => 'bearer',
+                'expires_in' => $guard->factory()->getTTL() * 60,
+            ],
+        ]);
     }
 }
