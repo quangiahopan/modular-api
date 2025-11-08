@@ -3,6 +3,7 @@
 namespace Modules\Post\Services;
 
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Modules\Post\Filters\PostFilter;
 use Modules\Post\DTO\PostCreateDTO;
 use Modules\Post\DTO\PostUpdateDTO;
 use Modules\Post\Models\Post;
@@ -14,9 +15,9 @@ class PostService
     {
     }
 
-    public function getPaginated(mixed $params): LengthAwarePaginator
+    public function getPaginated(PostFilter $filter): LengthAwarePaginator
     {
-        return $this->repo->paginate($params);
+        return $this->repo->paginate($filter);
     }
 
     public function create(PostCreateDTO $dto, int $authorId): Post

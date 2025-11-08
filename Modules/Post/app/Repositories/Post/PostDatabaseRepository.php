@@ -3,6 +3,7 @@
 namespace Modules\Post\Repositories\Post;
 
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Modules\Post\Filters\PostFilter;
 use Modules\Post\Models\Post;
 
 class PostDatabaseRepository implements PostRepository
@@ -12,9 +13,28 @@ class PostDatabaseRepository implements PostRepository
         $this->model = $model;
     }
 
-    public function paginate(mixed $params): LengthAwarePaginator
+    public function paginate(PostFilter $filter): LengthAwarePaginator
     {
-        return $this->model->latest('id')->paginate();
+        $builder = $this->model->query();
+        if ($filter->search) {
+            $builder->whereLike('title', '%'.$filter->search.'%');
+        }
+        if ($filter->status) {
+            $builder->whereStatus($filter->status->value);
+        }
+        if ($filter->publishedStart) {
+            $builder->where('published_at', '>=', $filter->publishedStart->startOfDay());
+        }
+        if ($filter->publishedEnd) {
+            $builder->where('published_at', '<=', $filter->publishedEnd->endOfDay());
+        }
+        if ($filter->authorId) {
+            $builder->whereAuthorId($filter->authorId);
+        }
+
+        return $builder
+            ->orderBy($filter->sortBy, $filter->sort)
+            ->paginate($filter->pageSize);
     }
 
     public function create(array $data): Post

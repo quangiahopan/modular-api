@@ -4,14 +4,15 @@ namespace Modules\Post\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
+use Modules\Post\Http\Requests\SearchPostRequest;
 use Modules\Post\Services\PostService;
 use Modules\Post\Http\Requests\UpdatePostRequest;
 use Modules\Post\Http\Requests\CreatePostRequest;
 use Modules\Post\Transformers\PostResource;
 use Illuminate\Container\Attributes\CurrentUser;
-use Illuminate\Http\Request;
 use Modules\Auth\Models\User;
 use Modules\Post\Models\Post;
+use Modules\Post\Transformers\PostResourceCollection;
 
 class PostController extends Controller
 {
@@ -21,13 +22,15 @@ class PostController extends Controller
     ) {
     }
 
-    public function index(Request $request): JsonResponse {
-        return $this->responseOk(
-            PostResource::collection(
-                $this->posts->getPaginated($request)
+public function index(SearchPostRequest $request): JsonResponse {
+    return $this->responseOk(
+        new PostResourceCollection(
+            $this->posts->getPaginated(
+                $request->toObject()
             )
-        );
-    }
+        )
+    );
+}
 
     public function show(Post $post): JsonResponse {
         return $this->responseOk(
