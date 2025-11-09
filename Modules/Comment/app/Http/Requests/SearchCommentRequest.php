@@ -42,7 +42,7 @@ class SearchCommentRequest extends FormRequest
             $this->integer('commentable_id'),
             $this->date('created_start'),
             $this->date('created_end'),
-            $this->integer('ủe_id'),
+            $this->integer('user_id'),
         );
     }
 }

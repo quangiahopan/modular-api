@@ -1,5 +1,6 @@
 {
     "Auth": true,
     "Post": true,
-    "Comment": true
+    "Comment": true,
+    "Tag": true
 }
