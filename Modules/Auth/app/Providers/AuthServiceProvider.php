@@ -9,6 +9,8 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use Illuminate\Support\Facades\Gate;
 use Modules\Auth\Enums\RolesEnum;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Notifications\Messages\MailMessage;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -31,6 +33,13 @@ class AuthServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(module_path($this->name, 'database/migrations'));
         Gate::before(function ($user, $ability) {
             return $user->hasRole(RolesEnum::SUPER_ADMIN) ? true : null;
+        });
+
+        VerifyEmail::toMailUsing(function (object $notifiable, string $url) {
+            return (new MailMessage)
+                ->subject('New user registered')
+                ->line('Click the button below to verify user email address.')
+                ->action('Verify', $url);
         });
     }
 

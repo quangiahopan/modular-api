@@ -18,6 +18,9 @@ class LoginController extends Controller
         if (! $token = $guard->attempt($credentials)) {
             return $this->responseUnauthorized();
         }
+        if (! $guard->user()->email_verified_at) {
+            return $this->responseUnauthorized();
+        }
 
         return $this->responseOk([
             'user' => new UserResource($guard->user()),

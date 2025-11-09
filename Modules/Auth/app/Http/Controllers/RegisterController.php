@@ -3,6 +3,7 @@
 namespace Modules\Auth\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use Modules\Auth\Events\UserRegistered;
 use Modules\Auth\Http\Requests\RegisterRequest;
 use Modules\Auth\Services\UserService;
 use Modules\Auth\Transformers\UserResource;
@@ -20,6 +21,7 @@ class RegisterController extends Controller
         $guard = auth('api');
 
         $token = $guard->attempt($request->only(['email', 'password']));
+        event(new UserRegistered($user->id, $user->email));
 
         return $this->responseCreated([
             'user' => new UserResource($user),

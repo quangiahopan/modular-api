@@ -2,6 +2,10 @@
 
 namespace Modules\Auth\Providers;
 
+use Illuminate\Auth\Events\Verified;
+use Modules\Auth\Events\UserRegistered;
+use Modules\Auth\Listeners\SendUserRegisteredNotification;
+use Modules\Auth\Listeners\SendUserVerifiedNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider
@@ -11,7 +15,14 @@ class EventServiceProvider extends ServiceProvider
      *
      * @var array<string, array<int, string>>
      */
-    protected $listen = [];
+    protected $listen = [
+        UserRegistered::class => [
+            SendUserRegisteredNotification::class,
+        ],
+        Verified::class => [
+            SendUserVerifiedNotification::class,
+        ],
+    ];
 
     /**
      * Indicates if events should be discovered.
