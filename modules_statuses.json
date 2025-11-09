@@ -1,4 +1,5 @@
 {
     "Auth": true,
-    "Post": true
+    "Post": true,
+    "Comment": true
 }

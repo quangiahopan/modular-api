@@ -22,15 +22,15 @@ class PostController extends Controller
     ) {
     }
 
-public function index(SearchPostRequest $request): JsonResponse {
-    return $this->responseOk(
-        new PostResourceCollection(
-            $this->posts->getPaginated(
-                $request->toObject()
+    public function index(SearchPostRequest $request): JsonResponse {
+        return $this->responseOk(
+            new PostResourceCollection(
+                $this->posts->getPaginated(
+                    $request->toObject()
+                )
             )
-        )
-    );
-}
+        );
+    }
 
     public function show(Post $post): JsonResponse {
         return $this->responseOk(
