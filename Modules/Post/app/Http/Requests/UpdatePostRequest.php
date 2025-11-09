@@ -6,6 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Modules\Post\DTO\PostUpdateDTO;
 use Modules\Post\Enums\Status;
 use Illuminate\Validation\Rule;
+use Modules\Post\Models\Post;
 
 class UpdatePostRequest extends FormRequest
 {
@@ -28,7 +29,7 @@ class UpdatePostRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->can('update', Post::class);
     }
 
     public function toObject(): PostUpdateDTO

@@ -7,6 +7,9 @@ use Illuminate\Support\ServiceProvider;
 use Nwidart\Modules\Traits\PathNamespace;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use Illuminate\Support\Facades\Gate;
+use Modules\Post\Models\Post;
+use Modules\Post\Policies\PostPolicy;
 
 class PostServiceProvider extends ServiceProvider
 {
@@ -27,6 +30,7 @@ class PostServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->name, 'database/migrations'));
+        Gate::policy(Post::class, PostPolicy::class);
     }
 
     /**

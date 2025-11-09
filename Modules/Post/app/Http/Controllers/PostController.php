@@ -8,6 +8,7 @@ use Modules\Post\Http\Requests\SearchPostRequest;
 use Modules\Post\Services\PostService;
 use Modules\Post\Http\Requests\UpdatePostRequest;
 use Modules\Post\Http\Requests\CreatePostRequest;
+use Modules\Post\Http\Requests\DeletePostRequest;
 use Modules\Post\Transformers\PostResource;
 use Illuminate\Container\Attributes\CurrentUser;
 use Modules\Auth\Models\User;
@@ -60,7 +61,7 @@ class PostController extends Controller
         );
     }
 
-    public function destroy(Post $post): JsonResponse {
+    public function destroy(DeletePostRequest $request, Post $post): JsonResponse {
         $this->posts->delete($post->id);
 
         return $this->responseNoContent();

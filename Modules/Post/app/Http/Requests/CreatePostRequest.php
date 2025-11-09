@@ -6,6 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Modules\Post\DTO\PostCreateDTO;
 use Modules\Post\Enums\Status;
 use Illuminate\Validation\Rule;
+use Modules\Post\Models\Post;
 
 class CreatePostRequest extends FormRequest
 {
@@ -28,7 +29,7 @@ class CreatePostRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->can('create', Post::class);
     }
 
     public function toObject(): PostCreateDTO
