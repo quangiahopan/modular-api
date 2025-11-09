@@ -3,14 +3,28 @@ FROM php:8.2-fpm
 # Set working directory
 WORKDIR /var/www
 
-# Install dependencies
+# Install system dependencies
 RUN apt-get update && apt-get install -y \
     gnupg \
     zip \
     unzip \
     git \
     curl \
-    libzip-dev
+    libzip-dev \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    libwebp-dev \
+    libjpeg62-turbo-dev \
+    supervisor
+
+# Install PHP extensions
+RUN docker-php-ext-configure gd \
+    --with-freetype \
+    --with-jpeg \
+    --with-webp && \
+    docker-php-ext-install gd exif pdo_mysql pcntl zip && \
+    docker-php-ext-enable exif
 
 # Install Xdebug
 RUN pecl install xdebug \
@@ -23,37 +37,24 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Supervisor
-RUN apt-get update && apt-get install -y supervisor
-
-# Create Supervisor directory
+# Create Supervisor log directory
 RUN mkdir -p /var/log/supervisor
 
-# Copy Supervisor config files
+# Copy Supervisor config
 COPY ./supervisord.conf /etc/supervisor/supervisord.conf
 
-# Clear cache
-RUN apt-get clean && rm -rf /var/lib/apt/lists/*
-
-# Install extensions
-RUN docker-php-ext-install pdo_mysql pcntl
-
-# Install composer
+# Install Composer
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
-# Add user for symfony application
-RUN groupadd -g 1000 www
-RUN useradd -u 1000 -ms /bin/bash -g www www
+# Add user for application
+RUN groupadd -g 1000 www && useradd -u 1000 -ms /bin/bash -g www www
 
-# Copy existing application directory contents
-COPY . /var/www
-
-# Copy existing application directory permissions
+# Copy application code
 COPY --chown=www:www . /var/www
 
-# Change current user to www
+# Switch to non-root user
 USER www
 
-# Expose port 9000 and start php-fpm server
+# Expose port 9000 and start PHP-FPM via Supervisor
 EXPOSE 9000
 CMD ["supervisord", "-c", "/etc/supervisor/supervisord.conf"]

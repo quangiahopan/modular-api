@@ -3,7 +3,6 @@
 namespace Modules\Comment\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Modules\Comment\Http\Requests\SearchCommentRequest;
 use Modules\Comment\Services\CommentService;

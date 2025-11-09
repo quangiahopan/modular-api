@@ -8,11 +8,14 @@ use Modules\Auth\Models\User;
 use Modules\Comment\Traits\Models\HasComments;
 use Modules\Post\Enums\Status;
 use Modules\Tag\Traits\HasTags;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Post extends Model
+class Post extends Model implements HasMedia
 {
     use HasComments;
     use HasTags;
+    use InteractsWithMedia;
 
     protected $fillable = [
         'title',
