@@ -3,5 +3,6 @@
     "Post": true,
     "Comment": true,
     "Tag": true,
-    "Media": true
+    "Media": true,
+    "Group": true
 }
