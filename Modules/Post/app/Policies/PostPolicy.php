@@ -12,6 +12,14 @@ class PostPolicy
 {
     use HandlesAuthorization;
 
+    public function viewAny(User $user): bool
+    {
+        return $user->hasAnyRole([
+            RolesEnum::MARKETING,
+            RolesEnum::SEO,
+        ]);
+    }
+
     public function create(User $user): bool
     {
         return $user->hasAnyRole([

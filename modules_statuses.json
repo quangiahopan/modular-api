@@ -1,8 +1,8 @@
 {
     "Auth": true,
     "Post": true,
-    "Comment": true,
+    "Comment": false,
     "Tag": true,
-    "Media": true,
+    "Media": false,
     "Group": true
 }

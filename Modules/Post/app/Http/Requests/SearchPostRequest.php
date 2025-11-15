@@ -6,6 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Modules\Post\Enums\Status;
 use Illuminate\Validation\Rule;
 use Modules\Post\Filters\PostFilter;
+use Modules\Post\Models\Post;
 
 class SearchPostRequest extends FormRequest
 {
@@ -26,12 +27,9 @@ class SearchPostRequest extends FormRequest
         ];
     }
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->can('viewAny', Post::class);
     }
 
     public function toObject(): PostFilter
